@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 
+import { combinaProfilCuDemo } from '@/data/demoProfiluri';
 import { useAuth } from '@/features/auth/AuthProvider';
 import {
   creeazaFallbackNextRide,
@@ -8,6 +9,10 @@ import {
   subscribeCurse,
   type CursaGrup,
 } from '@/types/cursa';
+import {
+  luneaSaptamaniiIso,
+  potrivesteCurseSaptamana,
+} from '@/utils/matching';
 import { verificaNecesitateDeclarareInaltime } from '@/utils/scaunAuto';
 
 import { AlertMessageSheet } from './components/AlertMessageSheet';
@@ -36,6 +41,24 @@ export function HomePage() {
     return () => unsubscribe();
   }, []);
 
+  const cursePotriviteLocal = useMemo(() => {
+    if (!profil) return [];
+    const acumLocal = new Date();
+    const saptamanaViitoare = new Date(acumLocal);
+    saptamanaViitoare.setDate(acumLocal.getDate() + 7);
+    const profiluri = combinaProfilCuDemo(profil);
+    return [
+      ...potrivesteCurseSaptamana({
+        profiluri,
+        optiuni: { luneaSaptamanii: luneaSaptamaniiIso(acumLocal) },
+      }).curse,
+      ...potrivesteCurseSaptamana({
+        profiluri,
+        optiuni: { luneaSaptamanii: luneaSaptamaniiIso(saptamanaViitoare) },
+      }).curse,
+    ];
+  }, [profil]);
+
   // Briefly null while signing out, until the app switches to the login screen.
   if (!profil) return null;
 
@@ -48,13 +71,10 @@ export function HomePage() {
 
   // Gasim urmatoarea cursa relevanta pentru acest parinte sau copilul sau
   const acum = new Date();
-  const aziIso = acum.toISOString().slice(0, 10);
+  const aziIso = `${acum.getFullYear()}-${String(acum.getMonth() + 1).padStart(2, '0')}-${String(acum.getDate()).padStart(2, '0')}`;
   const oraCurenta = `${String(acum.getHours()).padStart(2, '0')}:${String(acum.getMinutes()).padStart(2, '0')}`;
 
-  const cursaUrmatoare = curse.find((c) => {
-    if (c.data < aziIso) return false;
-    // Daca este o cursa din ziua de azi care s-a incheiat deja, trecem la urmatoarea
-    if (c.data === aziIso && c.oraSosire < oraCurenta) return false;
+  const esteRelevantaPentruProfil = (c: CursaGrup) => {
     const esteSofer = c.soferId === profil.id;
     const copilulParticipa = c.copii.some(
       (copil) =>
@@ -62,6 +82,16 @@ export function HomePage() {
         copil.prenume.toLowerCase() === profil.copil.prenume.toLowerCase(),
     );
     return esteSofer || copilulParticipa;
+  };
+
+  const curseActive =
+    curse.some(esteRelevantaPentruProfil) ? curse : cursePotriviteLocal;
+
+  const cursaUrmatoare = curseActive.find((c) => {
+    if (c.data < aziIso) return false;
+    // Daca este o cursa din ziua de azi care s-a incheiat deja, trecem la urmatoarea
+    if (c.data === aziIso && c.oraSosire < oraCurenta) return false;
+    return esteRelevantaPentruProfil(c);
   });
 
   const nextRide: NextRide = cursaUrmatoare

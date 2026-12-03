@@ -156,7 +156,7 @@ export function LoginScreen({ onSubmit }: LoginScreenProps) {
           </PressableScale>
         </View>
 
-        {/* Doar pentru demo: conturi fictive. Sterge blocul cand apar conturi reale. */}
+        {/* Doar pentru demo: conturi fictive. */}
         <AppText className="text-center text-[13px] text-steel">
           Cont demo: 0700 100 001 · cod 123456
         </AppText>

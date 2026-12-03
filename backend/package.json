@@ -6,6 +6,7 @@
   "description": "Firebase backend KiddoFlux: profiluri demo de parinti (Auth + Firestore).",
   "scripts": {
     "seed": "tsx scripts/seed.ts",
+    "match": "tsx scripts/runMatching.ts",
     "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "login": "firebase login",
