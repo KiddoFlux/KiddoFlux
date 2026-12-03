@@ -7,9 +7,68 @@ export const SCOALA_DEMO: Scoala = {
 };
 
 export const COORDONATE_SCOALA_DEMO: Coordonate = {
-  lat: 45.7926,
-  lng: 24.1518,
+  lat: 45.7768675,
+  lng: 24.1416047,
 };
+
+export type ScoalaCuLocatie = Scoala & { coordonate: Coordonate };
+
+/** Adrese și coordonate din profilurile publice de pe https://edulist.ro/scoli/sibiu. */
+export const SCOLI_SIBIU: readonly ScoalaCuLocatie[] = [
+  {
+    ...SCOALA_DEMO,
+    coordonate: COORDONATE_SCOALA_DEMO,
+  },
+  { denumire: 'Școala Militară de Maiștri Militari și Subofițeri Pt Comunicații Tehn Infor. și Apărare Cibernetică', adresa: 'Strada Milea Vasile, general nr. 3-5, 550331 Sibiu', coordonate: { lat: 45.7879409, lng: 24.1519222 } },
+  { denumire: 'Colegiul Național "Gheorghe Lazăr" Sibiu', adresa: 'Lazăr Gheorghe 1, 550165 Sibiu', coordonate: { lat: 45.7965662, lng: 24.1535949 } },
+  { denumire: 'Colegiul Național "Octavian Goga" Sibiu', adresa: 'Mitropoliei 34, 550179 Sibiu', coordonate: { lat: 45.7933827, lng: 24.1454332 } },
+  { denumire: 'Colegiul Național Pedagogic "Andrei Șaguna" Sibiu', adresa: 'Turnu Roșu 2, 550361 Sibiu', coordonate: { lat: 45.7820867, lng: 24.1539821 } },
+  { denumire: 'Colegiul Național "Samuel Von Brukenthal" Sibiu', adresa: 'Piața Huet 5, 550182 Sibiu', coordonate: { lat: 45.7972547, lng: 24.1497033 } },
+  { denumire: 'Colegiul "Pestalozzi" Sibiu', adresa: 'Calea Dumbrăvii 123, 550324 Sibiu', coordonate: { lat: 45.7750896, lng: 24.1427581 } },
+  { denumire: 'Centrul Școlar de Educație Incluzivă "Elena Delia Stoicescu" Sibiu', adresa: 'Dr. Dumitru Bagdazar 12, 550082 Sibiu', coordonate: { lat: 45.8079703, lng: 24.1549273 } },
+  { denumire: 'Centrul Școlar de Educație Incluzivă Nr. 2 Sibiu', adresa: 'Șaguna Andrei 8, 550009 Sibiu', coordonate: { lat: 45.7926401, lng: 24.1463162 } },
+  { denumire: 'Charlotte Dietrich Private School', adresa: 'Raului 30, Sibiu', coordonate: { lat: 45.801683, lng: 24.1443425 } },
+  { denumire: 'Școala Gimnazială Nr. 1 Sibiu', adresa: 'Strada HATEGULUI/ SĂLAJULUI nr. 8/8, 550069 Sibiu', coordonate: { lat: 45.7857958, lng: 24.1344204 } },
+  { denumire: 'Colegiul Agricol "Daniil Popovici Barcianu" Sibiu', adresa: 'BANATULUI 2, 550011 Sibiu', coordonate: { lat: 45.7916279, lng: 24.1458646 } },
+  { denumire: 'Colegiul Economic "George Barițiu" Sibiu', adresa: 'Oituz 31, 550337 Sibiu', coordonate: { lat: 45.7837552, lng: 24.1506838 } },
+  { denumire: 'Colegiul Tehnic "Cibinium" Sibiu', adresa: 'Dealului 4, 550010 Sibiu', coordonate: { lat: 45.793101, lng: 24.1437491 } },
+  { denumire: 'Colegiul Tehnic Energetic Sibiu', adresa: 'ELECTRICIENILOR 1, 550311 Sibiu', coordonate: { lat: 45.7841475, lng: 24.1685427 } },
+  { denumire: 'Liceul de Artă Sibiu', adresa: 'Odobescu Alexandru 2, 550195 Sibiu', coordonate: { lat: 45.7971672, lng: 24.1493671 } },
+  { denumire: 'Liceul Româno - Finlandez Eri Sibiu', adresa: 'Dealului 6, 550010 Sibiu', coordonate: { lat: 45.7926932, lng: 24.1432042 } },
+  { denumire: 'Liceul Tehnologic "Avram Iancu" Sibiu', adresa: 'Movilei 8, 550184 Sibiu', coordonate: { lat: 45.7988238, lng: 24.1537343 } },
+  { denumire: 'Liceul Tehnologic Construcții și Arhitectură "Carol I" Sibiu', adresa: 'Pedagogilor 7, 550132 Sibiu', coordonate: { lat: 45.7981867, lng: 24.1387164 } },
+  { denumire: 'Liceul Tehnologic de Industrie Alimentară "Terezianum" Sibiu', adresa: 'POSTAVARILOR 18, 550081 Sibiu', coordonate: { lat: 45.8068385, lng: 24.149992 } },
+  { denumire: 'Liceul Tehnologic "Henri Coandă" Sibiu', adresa: 'HENRI COANDA 51, 550234 Sibiu', coordonate: { lat: 45.7969682, lng: 24.1785971 } },
+  { denumire: 'Liceul Tehnologic "Independența" Sibiu', adresa: 'GLADIOLELOR 2, 550109 Sibiu', coordonate: { lat: 45.8053988, lng: 24.1494739 } },
+  { denumire: 'Liceul Teologic Baptist "Betania" Sibiu', adresa: 'NICOLAE IORGA 56B, 550407 Sibiu', coordonate: { lat: 45.7794016, lng: 24.1504214 } },
+  { denumire: 'Liceul Teoretic "Constantin Noica" Sibiu', adresa: 'Ostirii 5, 550388 Sibiu', coordonate: { lat: 45.7774964, lng: 24.1547925 } },
+  { denumire: 'Liceul Teoretic "Onisifor Ghibu" Sibiu', adresa: 'Bihorului 3, 550064 Sibiu', coordonate: { lat: 45.7900085, lng: 24.1353856 } },
+  { denumire: 'Școala Gimnazială "Andreiană" Sibiu', adresa: 'Mălinului 4, 550271 Sibiu', coordonate: { lat: 45.8113812, lng: 24.1844537 } },
+  { denumire: 'Școala Gimnazială "Ioan Slavici" Sibiu', adresa: 'Macaralei 1, 550223 Sibiu', coordonate: { lat: 45.8006711, lng: 24.1703833 } },
+  { denumire: 'Școala Gimnazială "Nicolae Iorga" Sibiu', adresa: 'Nicolae Iorga 56, 550407 Sibiu', coordonate: { lat: 45.7785448, lng: 24.1521223 } },
+  { denumire: 'Școala Gimnazială Nr. 10 Sibiu', adresa: 'E.A.BIELZ 60, 550031 Sibiu', coordonate: { lat: 45.7896925, lng: 24.1182112 } },
+  { denumire: 'Școala Gimnazială Nr. 11 Sibiu', adresa: 'Gorunului 2, 550272 Sibiu', coordonate: { lat: 45.8116314, lng: 24.1834349 } },
+  { denumire: 'Școala Gimnazială Nr. 12 Sibiu', adresa: 'Cluj 1-3, 550130 Sibiu', coordonate: { lat: 45.8034789, lng: 24.1449997 } },
+  { denumire: 'Școala Gimnazială Nr. 13 Sibiu', adresa: 'LUNGĂ 74, 550107 Sibiu', coordonate: { lat: 45.8066027, lng: 24.1458973 } },
+  { denumire: 'Școala Gimnazială Nr. 18 Sibiu', adresa: 'LUNGA 65, 550107 Sibiu', coordonate: { lat: 45.8096263, lng: 24.1472116 } },
+  { denumire: 'Școala Gimnazială Nr. 21 Sibiu', adresa: 'LUPTEI 27, 550362 Sibiu', coordonate: { lat: 45.7806362, lng: 24.1600442 } },
+  { denumire: 'Școala Gimnazială Nr. 23 Sibiu', adresa: 'OSLO 2A, 550099 Sibiu', coordonate: { lat: 45.813844, lng: 24.135051 } },
+  { denumire: 'Școala Gimnazială Nr. 25 Sibiu', adresa: 'Sibiel 6, 550150 Sibiu', coordonate: { lat: 45.768927, lng: 24.1271823 } },
+  { denumire: 'Școala Gimnazială Nr. 2 Sibiu', adresa: 'AVRAM IANCU 13, 550183 Sibiu', coordonate: { lat: 45.7984854, lng: 24.153532 } },
+  { denumire: 'Școala Gimnazială Nr. 4 Sibiu', adresa: 'Spartacus 4-6, 550282 Sibiu', coordonate: { lat: 45.7906911, lng: 24.1617708 } },
+  { denumire: 'Școala Gimnazială Nr. 8 Sibiu', adresa: 'LUPENI 50, 550205 Sibiu', coordonate: { lat: 45.8038217, lng: 24.165219 } },
+  { denumire: 'Școala Gimnazială Preventorială Nr.22 Sibiu', adresa: 'DR.BAGDAZAR 12, 550082 Sibiu', coordonate: { lat: 45.8079703, lng: 24.1549273 } },
+  { denumire: 'Școala Gimnazială "Radu Selejan" Sibiu', adresa: 'SOIMULUI 13, 550311 Sibiu', coordonate: { lat: 45.783147, lng: 24.1665568 } },
+  { denumire: 'Școala Gimnazială "Regele Ferdinand" Sibiu', adresa: 'SUREANU 1A, 550297 Sibiu', coordonate: { lat: 45.7865688, lng: 24.173149 } },
+  { denumire: 'Școala Gimnazială "Regina Maria" Sibiu', adresa: 'Zaharia Boiu 1, 550006 Sibiu', coordonate: { lat: 45.7892878, lng: 24.1466554 } },
+  { denumire: 'Școala Internațională Sibiu', adresa: 'Constituției 2, 550253 Sibiu', coordonate: { lat: 45.7997573, lng: 24.1568658 } },
+  { denumire: 'Școala Postliceală Feg Sibiu', adresa: 'Lirei 4, 550284 Sibiu', coordonate: { lat: 45.7909994, lng: 24.1700026 } },
+  { denumire: 'Școala Postliceală "Henri Coandă" Sibiu', adresa: 'Dealului 4, 550010 Sibiu', coordonate: { lat: 45.793101, lng: 24.1437491 } },
+  { denumire: 'Școala Postliceală Sanitară "Virginia Henderson" Sibiu', adresa: 'Someșului 57, 550003 Sibiu', coordonate: { lat: 45.7869732, lng: 24.1479541 } },
+  { denumire: 'Școala Primară Anima Sibiu', adresa: 'Constituției 2, 550253 Sibiu', coordonate: { lat: 45.7997573, lng: 24.1568658 } },
+  { denumire: 'Școala Primară "Edu 4 Joy" Sibiu', adresa: 'Dr. Ion Rațiu 2, 550012 Sibiu', coordonate: { lat: 45.7905501, lng: 24.1442858 } },
+  { denumire: 'Școala Primară "Fram" Sibiu', adresa: 'Berăriei 4, 550173 Sibiu', coordonate: { lat: 45.7908151, lng: 24.151719 } },
+];
 
 export const COORDONATE_PARINTI_DEMO: Readonly<Record<string, Coordonate>> = {
   // Zona Vest (Parc Sub Arini)
