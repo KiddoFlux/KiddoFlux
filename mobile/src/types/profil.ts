@@ -38,6 +38,8 @@ export type TipScaunAuto = 'scaun_integrat' | 'inaltator' | 'centura_normala';
 export type Copil = {
   /** Doar prenumele: nu stocam numele de familie al copiilor. */
   prenume: string;
+  /** Data nasterii (YYYY-MM-DD), folosita pentru regulile de confirmare a sosirii. */
+  dataNasterii?: string;
   inaltimeCm: number;
   numarMatricol: string;
   clasa: string;

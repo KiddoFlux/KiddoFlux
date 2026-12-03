@@ -5,6 +5,7 @@ export type ProfileData = {
 
   // The child.
   firstName: string;
+  birthDateLabel: string;
   heightCm: number;
   /** Clasa, e.g. "a III-a". */
   grade: string;
@@ -33,6 +34,7 @@ export type ProfileData = {
   // Additional children if the parent has multiple.
   additionalChildren?: {
     firstName: string;
+    birthDateLabel: string;
     heightCm: number;
     grade: string;
     matriculationNumber: string;

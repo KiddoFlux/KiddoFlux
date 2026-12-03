@@ -28,7 +28,7 @@ export type HomeScreenProps = {
   onOpenNextRide: () => void;
   onOpenSchedule: () => void;
   onOpenMap: () => void;
-  onScanCode: () => void;
+  onValidateArrival: () => void;
   onReportAlert: () => void;
   onPlanRides: () => void;
 };
@@ -43,7 +43,7 @@ export function HomeScreen({
   onOpenNextRide,
   onOpenSchedule,
   onOpenMap,
-  onScanCode,
+  onValidateArrival,
   onReportAlert,
   onPlanRides,
 }: HomeScreenProps) {
@@ -75,7 +75,7 @@ export function HomeScreen({
         <QuickActionsMenu
           onOpenSchedule={onOpenSchedule}
           onOpenMap={onOpenMap}
-          onScanCode={onScanCode}
+          onValidateArrival={onValidateArrival}
           onReportAlert={onReportAlert}
         />
         <PlanRidesCard activeDays={activeDays} onPress={onPlanRides} />

@@ -55,6 +55,7 @@ ProfilParinte {
 
   copil: {
     prenume: string         // first name only; surnames of children are never stored
+    dataNasterii?: string   // "YYYY-MM-DD", used to determine arrival verification requirements on the ride date
     inaltimeCm: number
     numarMatricol: string   // "2024/0187", text
     clasa: string           // "a III-a", "a IV-a", "pregătitoare" …
@@ -78,7 +79,7 @@ Example (shortened) for `parinte-01`:
   "id": "parinte-01", "numeComplet": "Ana Popescu", "telefon": "0700 100 001",
   "adresaAcasa": "Str. Lalelelor 12",
   "vehicul": { "marca": "Dacia", "model": "Duster", "numarLocuri": 5, "locuriScaunCopii": 2 },
-  "copil": { "prenume": "Luca", "inaltimeCm": 128, "clasa": "a III-a", "necesitaScaunAuto": true },
+  "copil": { "prenume": "Luca", "dataNasterii": "2017-02-14", "inaltimeCm": 128, "clasa": "a III-a", "necesitaScaunAuto": true },
   "zileDisponibile": ["luni", "marți", "miercuri", "joi", "vineri"],
   "consimtamant": { "acordat": true, "data": "2026-09-14" }
 }
@@ -123,6 +124,8 @@ Things the data shows that the algorithm will meet:
 | **Coordinates** of homes and school | Only text addresses exist. Pickup order and detours need `lat`/`lng`. |
 | **Groups** of families | Not stored anywhere yet. |
 | Notifications, alerts, handover events | Not built. The missing-child alert fires 2 minutes after the deadline (pitch deck). |
+
+School arrival validation is stored on `curse/{cursaId}` as `qrConfirmatCopilIds` (one scan per child who needs it), `proximitateConfirmataLa`, and `sosireConfirmataLa`. The app never writes the location coordinates or a route history.
 
 Existing type for what a parent plans (not stored yet), in `mobile/src/features/plan-rides/types.ts`:
 

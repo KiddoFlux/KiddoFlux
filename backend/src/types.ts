@@ -1,3 +1,5 @@
+import type { Timestamp } from 'firebase-admin/firestore';
+
 export type ZiSaptamana = 'luni' | 'marți' | 'miercuri' | 'joi' | 'vineri';
 
 export type Coordonate = {
@@ -34,6 +36,8 @@ export type TipScaunAuto = 'scaun_integrat' | 'inaltator' | 'centura_normala';
 export type Copil = {
   /** Doar prenumele: nu stocam numele de familie al copiilor. */
   prenume: string;
+  /** Data nasterii (YYYY-MM-DD), folosita pentru regulile de confirmare a sosirii. */
+  dataNasterii?: string;
   inaltimeCm: number;
   /** Numar matricol, text (poate contine separatori), ex. "2024/0187". */
   numarMatricol: string;
@@ -151,5 +155,8 @@ export type CursaGrup = {
   distantaTotalaMetri?: number;
   ocolMinute?: number;
   necesitaInlocuitor: boolean;
+  qrConfirmatCopilIds?: string[];
+  proximitateConfirmataLa?: Timestamp | null;
+  sosireConfirmataLa?: Timestamp | null;
 };
 

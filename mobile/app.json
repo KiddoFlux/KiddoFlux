@@ -27,7 +27,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "KiddoFlux folosește locația ta ca să îți arate cursele din zonă.",
+          "locationWhenInUsePermission": "KiddoFlux folosește locația doar când confirmi sosirea la școală.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false
         }
