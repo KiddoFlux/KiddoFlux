@@ -1,6 +1,6 @@
 import {
   Clock,
-  QrCode,
+  MapPin,
   TriangleAlert,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -52,7 +52,7 @@ function ActionPill({
       <View className="h-[50px] w-[50px] items-center justify-center rounded-full border-[1.5px] border-dashed border-steel">
         <Icon size={24} color={colors.ink} strokeWidth={ICON_STROKE_WIDTH} />
       </View>
-      {/* Shrinks to fit when the pill is too narrow, e.g. "Scanează Cod" on 360dp. */}
+      {/* Shrinks to fit when the pill is too narrow, e.g. "Confirmă sosirea" on 360dp. */}
       <AppText
         numberOfLines={1}
         adjustsFontSizeToFit
@@ -89,14 +89,14 @@ function MapPill({ onPress }: MapPillProps) {
 type QuickActionsMenuProps = {
   onOpenSchedule: () => void;
   onOpenMap: () => void;
-  onScanCode: () => void;
+  onValidateArrival: () => void;
   onReportAlert: () => void;
 };
 
 export function QuickActionsMenu({
   onOpenSchedule,
   onOpenMap,
-  onScanCode,
+  onValidateArrival,
   onReportAlert,
 }: QuickActionsMenuProps) {
   const { width: screenWidth } = useWindowDimensions();
@@ -124,12 +124,12 @@ export function QuickActionsMenu({
       <View className="flex-row" style={{ gap: ROW_GAP }}>
         <MapPill onPress={onOpenMap} />
         <ActionPill
-          verb="Scanează"
-          noun="Cod"
-          Icon={QrCode}
+          verb="Confirmă"
+          noun="sosirea"
+          Icon={MapPin}
           width={scanPillWidth}
-          accessibilityLabel="Scanează codul"
-          onPress={onScanCode}
+          accessibilityLabel="Confirmă sosirea la școală"
+          onPress={onValidateArrival}
         />
       </View>
 

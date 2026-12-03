@@ -6,7 +6,8 @@ Mobile app that organizes the school run for parents. Neighbouring families from
 
 ## Documentation
 
-- [Child Matching Algorithm](docs/CHILD_MATCHING_ALGORITHM.md) — specification, constraints, distance/fairness logic, and integration guide
+- [Child Matching Algorithm](CHILD_MATCHING_ALGORITHM.md) — specification, constraints, distance/fairness logic, and integration guide
+- [School Arrival Validation](SCHOOL_ARRIVAL_VALIDATION.md) — how arrival verification works, who needs a QR scan, and what data is stored
 - [User Data Model](USER_DATA.md) — Firebase parent/child schema and demo accounts
 - [Credentials Setup](CREDENTIALS.md) — Firebase configuration files required for local dev & builds
 - [Backend Guide](backend/README.md) — demo profiles, Firestore seed & matching scripts, and backend tests

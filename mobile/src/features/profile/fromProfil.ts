@@ -42,6 +42,8 @@ export function toProfileData(profil: ProfilParinte): ProfileData {
     copii.length > 1
       ? copii.slice(1).map((c) => ({
           firstName: c.prenume,
+          birthDateLabel:
+            formateazaDataDeclarare(c.dataNasterii) ?? 'Necompletată',
           heightCm: c.inaltimeCm,
           grade: c.clasa,
           matriculationNumber: c.numarMatricol,
@@ -51,6 +53,8 @@ export function toProfileData(profil: ProfilParinte): ProfileData {
 
   return {
     firstName: copilPrincipal.prenume,
+    birthDateLabel:
+      formateazaDataDeclarare(copilPrincipal.dataNasterii) ?? 'Necompletată',
     initial: profil.prenume.charAt(0).toUpperCase(),
     heightCm: copilPrincipal.inaltimeCm,
     grade: copilPrincipal.clasa,

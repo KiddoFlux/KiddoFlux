@@ -45,6 +45,7 @@ export function ProfileScreen({
 
   const studentFields: readonly AcademicField[] = [
     { label: 'Prenume', value: profile.firstName },
+    { label: 'Data nașterii', value: profile.birthDateLabel },
     { label: 'Înălțime', value: `${profile.heightCm} cm` },
     { label: 'Tip scaun auto', value: profile.seatTypeBadge },
     {
@@ -95,6 +96,7 @@ export function ProfileScreen({
           title={`Informații elev (${child.firstName})`}
           fields={[
             { label: 'Prenume', value: child.firstName },
+            { label: 'Data nașterii', value: child.birthDateLabel },
             { label: 'Înălțime', value: `${child.heightCm} cm` },
             { label: 'Clasa', value: child.grade },
             { label: 'Nr. matricol', value: child.matriculationNumber },

@@ -10,13 +10,13 @@ The **Child Matching Algorithm** assigns available driving parents to the **clos
 
 | Layer | File | Role |
 | --- | --- | --- |
-| Backend Core | [backend/src/matching.ts](../backend/src/matching.ts) | Pure TypeScript matching engine, Haversine distance, 2-opt route ordering, metrics |
-| Backend Demo Coordinates | [backend/src/data/coordonate.ts](../backend/src/data/coordonate.ts) | Sibiu demo coordinates for `parinte-01` … `parinte-15` |
-| Backend CLI & Seed | [backend/scripts/runMatching.ts](../backend/scripts/runMatching.ts) | Runs weekly matching (`--dry-run` or Firestore read/write) |
-| Backend Seed | [backend/scripts/seed.ts](../backend/scripts/seed.ts) | Seeds `parinti` + matched `curse` for current & next week |
-| Backend Unit Tests | [backend/test/matching.test.ts](../backend/test/matching.test.ts) | Automated tests for constraints, distance matching, safety, and determinism |
-| Mobile Engine | [mobile/src/utils/matching.ts](../mobile/src/utils/matching.ts) | Self-contained mobile copy for client-side fallback & route visualization |
-| Mobile Integrations | [HomePage.tsx](../mobile/src/features/home/HomePage.tsx), [CalendarPage.tsx](../mobile/src/features/calendar/CalendarPage.tsx), [MapPage.tsx](../mobile/src/features/map/MapPage.tsx) | Displays matched rides, handles replacement alerts/takeovers, renders stops & routes |
+| Backend Core | [backend/src/matching.ts](backend/src/matching.ts) | Pure TypeScript matching engine, Haversine distance, 2-opt route ordering, metrics |
+| Backend Demo Coordinates | [backend/src/data/coordonate.ts](backend/src/data/coordonate.ts) | Sibiu demo coordinates for `parinte-01` … `parinte-15` |
+| Backend CLI & Seed | [backend/scripts/runMatching.ts](backend/scripts/runMatching.ts) | Runs weekly matching (`--dry-run` or Firestore read/write) |
+| Backend Seed | [backend/scripts/seed.ts](backend/scripts/seed.ts) | Seeds `parinti` + matched `curse` for current & next week |
+| Backend Unit Tests | [backend/test/matching.test.ts](backend/test/matching.test.ts) | Automated tests for constraints, distance matching, safety, and determinism |
+| Mobile Engine | [mobile/src/utils/matching.ts](mobile/src/utils/matching.ts) | Self-contained mobile copy for client-side fallback & route visualization |
+| Mobile Integrations | [HomePage.tsx](mobile/src/features/home/HomePage.tsx), [CalendarPage.tsx](mobile/src/features/calendar/CalendarPage.tsx), [MapPage.tsx](mobile/src/features/map/MapPage.tsx) | Displays matched rides, handles replacement alerts/takeovers, renders stops & routes |
 
 ---
 

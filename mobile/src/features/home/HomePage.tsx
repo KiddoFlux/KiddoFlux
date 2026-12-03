@@ -16,7 +16,7 @@ import {
 import { verificaNecesitateDeclarareInaltime } from '@/utils/scaunAuto';
 
 import { AlertMessageSheet } from './components/AlertMessageSheet';
-import { ScanCodeSheet } from './components/ScanCodeSheet';
+import { SchoolArrivalSheet } from './components/SchoolArrivalSheet';
 import { HomeScreen } from './HomeScreen';
 import type { CurrentUser, NextRide } from './types';
 
@@ -32,7 +32,9 @@ export function HomePage() {
   const { profil } = useAuth();
   const [curse, setCurse] = useState<CursaGrup[]>([]);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
-  const [isScanOpen, setIsScanOpen] = useState(false);
+  const [isArrivalOpen, setIsArrivalOpen] = useState(false);
+
+  const profiluri = useMemo(() => combinaProfilCuDemo(profil), [profil]);
 
   useEffect(() => {
     const unsubscribe = subscribeCurse((curseFirestore) => {
@@ -46,7 +48,6 @@ export function HomePage() {
     const acumLocal = new Date();
     const saptamanaViitoare = new Date(acumLocal);
     saptamanaViitoare.setDate(acumLocal.getDate() + 7);
-    const profiluri = combinaProfilCuDemo(profil);
     return [
       ...potrivesteCurseSaptamana({
         profiluri,
@@ -57,7 +58,7 @@ export function HomePage() {
         optiuni: { luneaSaptamanii: luneaSaptamaniiIso(saptamanaViitoare) },
       }).curse,
     ];
-  }, [profil]);
+  }, [profil, profiluri]);
 
   // Briefly null while signing out, until the app switches to the login screen.
   if (!profil) return null;
@@ -86,6 +87,13 @@ export function HomePage() {
 
   const curseActive =
     curse.some(esteRelevantaPentruProfil) ? curse : cursePotriviteLocal;
+  const cursaSpreScoalaAzi =
+    curse.find(
+      (c) =>
+        c.data === aziIso &&
+        c.directie === 'spreScoala' &&
+        c.soferId === profil.id,
+    ) ?? null;
 
   const cursaUrmatoare = curseActive.find((c) => {
     if (c.data < aziIso) return false;
@@ -121,12 +129,17 @@ export function HomePage() {
         onOpenNextRide={() => router.navigate('/calendar')}
         onOpenSchedule={() => router.navigate('/calendar')}
         onOpenMap={() => router.navigate('/harta')}
-        onScanCode={() => setIsScanOpen(true)}
+        onValidateArrival={() => setIsArrivalOpen(true)}
         onReportAlert={() => setIsAlertOpen(true)}
         onPlanRides={() => router.push('/planifica')}
       />
-      {isScanOpen ? (
-        <ScanCodeSheet onClose={() => setIsScanOpen(false)} />
+      {isArrivalOpen ? (
+        <SchoolArrivalSheet
+          onClose={() => setIsArrivalOpen(false)}
+          cursa={cursaSpreScoalaAzi}
+          profil={profil}
+          profiluri={profiluri}
+        />
       ) : null}
       {isAlertOpen ? (
         <AlertMessageSheet onClose={() => setIsAlertOpen(false)} />

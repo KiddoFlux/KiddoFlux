@@ -2,7 +2,10 @@ import {
   collection,
   doc,
   onSnapshot,
+  runTransaction,
+  serverTimestamp,
   updateDoc,
+  type Timestamp,
   type Unsubscribe,
 } from 'firebase/firestore';
 
@@ -57,6 +60,9 @@ export type CursaGrup = {
   distantaTotalaMetri?: number;
   ocolMinute?: number;
   necesitaInlocuitor: boolean;
+  qrConfirmatCopilIds?: string[];
+  proximitateConfirmataLa?: Timestamp | null;
+  sosireConfirmataLa?: Timestamp | null;
 };
 
 const TONES: AvatarTone[] = ['peach', 'sage', 'steel'];
@@ -230,6 +236,68 @@ export function cursaLaCalendarRide(
 export async function raporteazaLipsaSofer(cursaId: string): Promise<void> {
   await updateDoc(doc(db, COLECTIE_CURSE, cursaId), {
     necesitaInlocuitor: true,
+  });
+}
+
+/** Inregistreaza confirmarea QR si marcheaza sosirea daca proximitatea este deja validata. */
+export async function inregistreazaConfirmareQr(
+  cursaId: string,
+  copilId: string,
+  copiiQrNecesari: readonly string[],
+): Promise<void> {
+  const ref = doc(db, COLECTIE_CURSE, cursaId);
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    if (!snapshot.exists()) {
+      throw new Error('Cursa nu mai există în Firestore.');
+    }
+    const cursa = snapshot.data();
+    const qrIdsExistente: string[] = Array.isArray(cursa.qrConfirmatCopilIds)
+      ? cursa.qrConfirmatCopilIds.filter(
+          (id: unknown): id is string => typeof id === 'string',
+        )
+      : [];
+    const copilIdsConfirmati = Array.from(
+      new Set([...qrIdsExistente, copilId]),
+    );
+    const toateConfirmarileQrSalvate = copiiQrNecesari.every((id) =>
+      copilIdsConfirmati.includes(id),
+    );
+    transaction.update(ref, {
+      qrConfirmatCopilIds: copilIdsConfirmati,
+      ...(cursa.proximitateConfirmataLa && toateConfirmarileQrSalvate
+        ? { sosireConfirmataLa: serverTimestamp() }
+        : {}),
+    });
+  });
+}
+
+/** Inregistreaza proximitatea si marcheaza sosirea daca QR-ul este necesar si deja validat. */
+export async function inregistreazaConfirmareProximitate(
+  cursaId: string,
+  copiiQrNecesari: readonly string[],
+): Promise<void> {
+  const ref = doc(db, COLECTIE_CURSE, cursaId);
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    if (!snapshot.exists()) {
+      throw new Error('Cursa nu mai există în Firestore.');
+    }
+    const cursa = snapshot.data();
+    const copilIdsConfirmati: string[] = Array.isArray(
+      cursa.qrConfirmatCopilIds,
+    )
+      ? cursa.qrConfirmatCopilIds.filter(
+          (id: unknown): id is string => typeof id === 'string',
+        )
+      : [];
+    const sosireCompleta = copiiQrNecesari.every((id) =>
+      copilIdsConfirmati.includes(id),
+    );
+    transaction.update(ref, {
+      proximitateConfirmataLa: serverTimestamp(),
+      ...(sosireCompleta ? { sosireConfirmataLa: serverTimestamp() } : {}),
+    });
   });
 }
 

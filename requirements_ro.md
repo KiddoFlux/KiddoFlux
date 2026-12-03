@@ -64,7 +64,7 @@ Predări confirmate:
 - **S7** Tablou de bord pentru oraș (faza 2): mașini eliminate și CO2 evitat.
 
 ### Nu facem (nu se construiește)
-- Urmărirea în direct a locației unui copil sau urmărire continuă a cuiva. (Vezi conflictul din secțiunea 13.)
+- Urmărirea în direct a locației unui copil sau urmărirea continuă a cuiva. Verificarea manuală a sosirii este descrisă în secțiunea 9.
 - Potrivirea persoanelor necunoscute pentru curse. Doar familii invitate în același grup.
 - Plăți sau împărțirea costurilor între părinți.
 - Conturi reale și autentificare. Folosim un comutator „Demo ca: părinte / șofer / administrator / școală”.
@@ -90,7 +90,7 @@ Prezentarea vorbește despre 4 roluri fără să le numească. **[DESCHIS]** Lis
 ### 5.1 Dimineața
 1. Rotația este deja calculată. Părinții primesc o notificare (de exemplu la 7:15) cu „Azi: [șofer] ia copiii [nume] la [ora]”.
 2. Șoferul deschide cursa de azi și apasă **Preluat** pentru fiecare familie, în ordine. Fiecare apăsare înregistrează un eveniment de predare.
-3. La poarta școlii, șoferul apasă **Lăsat la poarta școlii**, ceea ce confirmă deodată lăsarea și sosirea. Părinții primesc notificarea de sosire, iar lista școlii se actualizează.
+3. La poarta școlii, șoferul pornește confirmarea sosirii. Aplicația verifică oprirea timp de 10 secunde în raza de 50 m; pentru fiecare copil sub 12 ani se scanează și un cod QR. Părinții primesc notificarea de sosire, iar lista școlii se actualizează.
 4. Dacă o confirmare așteptată nu vine până la termen (secțiunea 6.5), părinții și administratorul primesc o **alertă de copil lipsă** care numește copilul, ultima predare confirmată și adultul responsabil.
 
 ### 5.2 După-amiaza
@@ -196,12 +196,12 @@ Toți consumatorii (API, interfață, raport) folosesc această structură. **[P
 
 ```
 Family     id, label (fictiv), lat, lng, can_drive, car_seats, child_seat_slots, available_days[]
-Child      id, first_name_or_code, family_id, height_cm, needs_child_seat
+Child      id, first_name_or_code, family_id, date_of_birth, height_cm, needs_child_seat
 School     id, label, gate_lat, gate_lng, gate_deadline
 Group      id, childIds[], familyIds[]
 Trip       id, date, direction (MORNING|AFTERNOON), groupId, driverFamilyId, pickups[], destination
 Event      id, tripId, type (PICKED_UP|DROPPED_AT_GATE),
-           childIds[], actorRole, actorLabel, timestamp (ceas de demo), method (TAP|QR)
+           childIds[], actorRole, actorLabel, timestamp (ceas de demo), method (TAP|QR|PROXIMITY)
 Alert      id, tripId, childId, type (MISSING_PICKUP|MISSING_AT_GATE), raisedAt, resolvedAt
 ```
 Se stochează doar aceste câmpuri. Fără nume de familie, numere de telefon, fotografii, adrese (doar coordonate fictive) sau locație în direct.
@@ -222,7 +222,7 @@ Cerință de viteză: o confirmare durează cel mult două apăsări.
 
 ## 9. Reguli de confidențialitate și siguranță (nenegociabile)
 
-1. Fără urmărire în direct a vreunui copil și fără urmărire continuă a vreunui adult. Prezența unui părinte sau șofer se confirmă printr-un cod QR sau PIN la predare, sau printr-o verificare unică a locației, în momentul apăsării, care păstrează doar da sau nu. **[DESCHIS]** Prezentarea arată și „locația live a cursei”; decizia este în secțiunea 13.
+1. Fără urmărirea în direct a vreunui copil și fără urmărirea continuă a vreunui adult. Pentru sosirea la școală, șoferul poate porni explicit verificarea din aplicație: locația este urmărită doar în prim-plan cât timp ecranul de confirmare este deschis și se oprește după validare sau închiderea ecranului. Validarea cere o oprire continuă de cel puțin 10 secunde într-un cerc de 50 m în jurul școlii. Se păstrează doar rezultatul și ora confirmării, niciodată coordonatele sau istoricul locației. Copiii sub 12 ani au nevoie și de scanarea unui cod QR; de la 12 ani inclusiv este suficientă proximitatea.
 2. Demo-ul și prototipul folosesc doar date fictive.
 3. Se stochează minimul: prenume sau cod, grup, adulți autorizați, evenimente de predare.
 4. Aplicația sprijină supravegherea și nu o înlocuiește niciodată. Textele din interfață nu trebuie să spună că un copil este „în siguranță”, ci doar că o predare a fost confirmată sau că lipsește o confirmare.
@@ -233,7 +233,7 @@ Cerință de viteză: o confirmare durează cel mult două apăsări.
 ## 10. Îndrumări tehnice **[PROPUS]**
 
 - **Un singur depozit de cod, un singur limbaj.** TypeScript de la un capăt la altul (tipuri comune), o aplicație web React (Vite, instalabilă ca PWA), un API mic în Node și fie SQLite, fie un depozit în memorie populat din JSON. O comandă pentru instalare și una pentru rulare.
-- **Structură:** `packages/algorithm` (funcții pure, fără I/O, fără framework), `apps/api`, `apps/web`, `data/seed.json`, `docs/`.
+- **Structură:** `packages/algorithm` (funcții pure, fără I/O, fără framework), `apps/api`, `apps/web`, `data/seed.json`, fișiere Markdown de documentație în rădăcina depozitului.
 - **Ordinea lucrului:** întâi algoritmul și testele lui (țintă: 3–4 ore), apoi API-ul și datele de test, apoi ecranele, în jurul contractului din 6.7.
 - **Ceas de demo:** toate termenele și alertele citesc un singur ceas injectabil, nu ora reală.
 - **Fără secrete, fără apeluri în rețea** la rulare. Demo-ul trebuie să meargă offline.
@@ -270,7 +270,7 @@ Agenții cad de acord mai întâi asupra contractului din 6.7 și a modelului de
 
 1. Limba interfeței: română, engleză sau ambele? (Sugestie: română implicit, cu comutator pentru engleză dacă mai rămâne timp.)
 2. Tehnologie: TypeScript de la un capăt la altul convine tuturor sau preferă cineva (sau vreun agent) Python pentru algoritm?
-3. **Locația live a cursei:** prezentarea o arată, regulile din secțiunea 9 o interzic. O păstrăm (cu consimțământ și doar pe durata cursei), sau o scoatem din prezentare?
+3. **Locația live a cursei:** a fost înlocuită cu verificarea de sosire pornită explicit de șofer, doar în prim-plan și numai pe durata validării (secțiunea 9).
 4. Clasele: un grup este limitat la o singură clasă sau poate amesteca clase din aceeași școală?
 5. Părinții fără consimțământ (parinte-10 și parinte-14 în datele demo) participă la potrivire?
 6. Cele patru roluri din prezentare: sunt cele propuse în secțiunea 4?
