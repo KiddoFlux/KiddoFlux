@@ -233,7 +233,7 @@ Cerință de viteză: o confirmare durează cel mult două apăsări.
 ## 10. Îndrumări tehnice **[PROPUS]**
 
 - **Un singur depozit de cod, un singur limbaj.** TypeScript de la un capăt la altul (tipuri comune), o aplicație web React (Vite, instalabilă ca PWA), un API mic în Node și fie SQLite, fie un depozit în memorie populat din JSON. O comandă pentru instalare și una pentru rulare.
-- **Structură:** `packages/algorithm` (funcții pure, fără I/O, fără framework), `apps/api`, `apps/web`, `data/seed.json`, `docs/`.
+- **Structură:** `packages/algorithm` (funcții pure, fără I/O, fără framework), `apps/api`, `apps/web`, `data/seed.json`, fișiere Markdown de documentație în rădăcina depozitului.
 - **Ordinea lucrului:** întâi algoritmul și testele lui (țintă: 3–4 ore), apoi API-ul și datele de test, apoi ecranele, în jurul contractului din 6.7.
 - **Ceas de demo:** toate termenele și alertele citesc un singur ceas injectabil, nu ora reală.
 - **Fără secrete, fără apeluri în rețea** la rulare. Demo-ul trebuie să meargă offline.

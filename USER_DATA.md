@@ -115,17 +115,19 @@ Things the data shows that the algorithm will meet:
 - **Edge case:** parinte-11's child is exactly 135 cm. The rule is "under 135 cm", so no seat is needed.
 - **Consent:** parinte-10 and 14 have not given consent. Whether they take part in matching is **not decided**.
 
-## 5. What is NOT in Firebase yet
+## 5. Firebase status and school arrival validation
 
 | Missing | Notes |
 | --- | --- |
 | A parent's **weekly availability** (time spans per day) | The planning form `mobile/src/features/plan-rides/` collects it as `WeekPlan` but its `onPublish` saves nothing. This is the first feature to build. |
 | **Rides / schedule produced by the algorithm** | The Calendar (`mobile/src/features/calendar/`) still uses mock data (`CalendarRide` in `types.ts`). |
-| **Coordinates** of homes and school | Only text addresses exist. Pickup order and detours need `lat`/`lng`. |
+| **Home coordinates and route data** | Home addresses are still text only. Sibiu school coordinates are available in the mobile demo dataset for arrival validation, but are not yet part of shared Firebase route data. Pickup order and detours still need `lat`/`lng`. |
 | **Groups** of families | Not stored anywhere yet. |
-| Notifications, alerts, handover events | Not built. The missing-child alert fires 2 minutes after the deadline (pitch deck). |
+| Notifications, missing-child alerts, handover events | Not built. The missing-child alert fires 2 minutes after the deadline (pitch deck); school-arrival validation is implemented separately below. |
 
-School arrival validation is stored on `curse/{cursaId}` as `qrConfirmatCopilIds` (one scan per child who needs it), `proximitateConfirmataLa`, and `sosireConfirmataLa`. The app never writes the location coordinates or a route history.
+### School arrival validation
+
+The trip stores `qrConfirmatCopilIds` (confirmed child IDs), `proximitateConfirmataLa`, and `sosireConfirmataLa`. Location coordinates and route history are never stored. See [School Arrival Validation](SCHOOL_ARRIVAL_VALIDATION.md) for the user-facing flow, age rules, privacy details, and validation status.
 
 Existing type for what a parent plans (not stored yet), in `mobile/src/features/plan-rides/types.ts`:
 
