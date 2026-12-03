@@ -5,6 +5,11 @@
 
 export type ZiSaptamana = 'luni' | 'marți' | 'miercuri' | 'joi' | 'vineri';
 
+export type Coordonate = {
+  lat: number;
+  lng: number;
+};
+
 export type Scoala = {
   denumire: string;
   adresa: string;
@@ -58,6 +63,7 @@ export type ProfilParinte = {
   email: string;
   avatarUrl?: string | null;
   adresaAcasa: string;
+  coordonate?: Coordonate;
   scoala: Scoala;
   vehicul: Vehicul;
   /** Copilul principal sau unic. */

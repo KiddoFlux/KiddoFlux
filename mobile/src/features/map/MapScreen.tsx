@@ -156,7 +156,10 @@ export function MapScreen({
       return;
     }
 
-    const points = [...ride.path, ...parents.map((parent) => parent.home)];
+    const points = [
+      ...ride.path,
+      ...ride.stops.map((stop) => stop.coordinate),
+    ];
     if (keepsUserInView && userCoordinate) points.push(userCoordinate);
 
     mapRef.current?.fitTo(points, {
@@ -252,12 +255,29 @@ export function MapScreen({
       setHeight(Math.round(event.nativeEvent.layout.height));
 
   const driver = ride?.driver ?? null;
-  const pickupStop = ride?.stops.find((stop) => stop.kind === 'pickup');
+  const pickupStops =
+    ride?.stops.filter((stop) => stop.kind === 'pickup') ?? [];
+  const pickupParentIds = new Set(
+    pickupStops.map((s) => s.id.replace(/^pickup-/, '')),
+  );
 
-  // Dotted: the other families walk their children to the driver's home.
+  const visibleParents = ride
+    ? parents.filter(
+        (parent) =>
+          pickupParentIds.has(parent.id) ||
+          ride.children.some((c) =>
+            parent.children.some((pc) => pc.id === c.id),
+          ),
+      )
+    : parents;
+
+  // Dotted: any matched family without a direct car stop walks to the driver's home.
   const walkLines: MapLineSpec[] = driver
-    ? parents
-        .filter((parent) => parent.id !== driver.id)
+    ? visibleParents
+        .filter(
+          (parent) =>
+            parent.id !== driver.id && !pickupParentIds.has(parent.id),
+        )
         .map((parent) => ({
           id: `walk-${parent.id}`,
           coordinates: [parent.home, driver.home],
@@ -291,38 +311,42 @@ export function MapScreen({
     element: <SchoolMarker label={school.shortName} />,
   };
 
-  // The driver's home is the pickup point, so it gets the pin instead of an avatar.
-  const pickupMarkers: MapMarkerSpec[] =
-    driver && pickupStop
-      ? [
-          {
-            id: 'pickup',
-            coordinate: driver.home,
-            accessibilityLabel: `Preluare la ${pickupStop.time}, ${pickupStop.label}, ${pickupStop.address}`,
-            anchor: PICKUP_MARKER_ANCHOR,
-            zIndex: 3,
-            markerType: 'pickup',
-            initial: driver.initial,
-            tone: driver.tone,
-            time: pickupStop.time,
-            element: (
-              <PickupMarker
-                initial={driver.initial}
-                tone={driver.tone}
-                time={pickupStop.time}
-              />
-            ),
-            onPress: () => {
-              animateLayout();
-              setIsSheetExpanded(true);
-              handleSelectStop(pickupStop);
-            },
-          },
-        ]
-      : [];
+  // Every pickup stop on the route gets a pin with its scheduled ETA.
+  const pickupMarkers: MapMarkerSpec[] = pickupStops.map((stop, idx) => {
+    const stopParentId = stop.id.replace(/^pickup-/, '');
+    const stopParent =
+      parents.find((p) => p.id === stopParentId) ?? driver ?? undefined;
+    const isDriverHome = driver && stopParentId === driver.id;
+    const markerInitial = stopParent?.initial ?? '?';
+    const markerTone = stopParent?.tone ?? 'steel';
 
-  const homeMarkers: MapMarkerSpec[] = parents
-    .filter((parent) => parent.id !== driver?.id)
+    return {
+      id: idx === 0 && isDriverHome ? 'pickup' : stop.id,
+      coordinate: stop.coordinate,
+      accessibilityLabel: `Preluare la ${stop.time}, ${stop.label}, ${stop.address}`,
+      anchor: PICKUP_MARKER_ANCHOR,
+      zIndex: isDriverHome ? 4 : 3,
+      markerType: 'pickup',
+      initial: markerInitial,
+      tone: markerTone,
+      time: stop.time,
+      element: (
+        <PickupMarker
+          initial={markerInitial}
+          tone={markerTone}
+          time={stop.time}
+        />
+      ),
+      onPress: () => {
+        animateLayout();
+        setIsSheetExpanded(true);
+        handleSelectStop(stop);
+      },
+    };
+  });
+
+  const homeMarkers: MapMarkerSpec[] = visibleParents
+    .filter((parent) => !pickupParentIds.has(parent.id))
     .map((parent) => ({
       id: `home-${parent.id}`,
       coordinate: parent.home,

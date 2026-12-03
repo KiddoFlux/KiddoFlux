@@ -1,5 +1,10 @@
 export type ZiSaptamana = 'luni' | 'marți' | 'miercuri' | 'joi' | 'vineri';
 
+export type Coordonate = {
+  lat: number;
+  lng: number;
+};
+
 export type Scoala = {
   denumire: string;
   adresa: string;
@@ -60,6 +65,7 @@ export type ProfilParinte = {
   email: string;
   avatarUrl?: string | null;
   adresaAcasa: string;
+  coordonate?: Coordonate;
   scoala: Scoala;
   vehicul: Vehicul;
   /** Copilul principal sau unic. */
@@ -112,9 +118,22 @@ export type CopilCursa = {
   necesitaScaunAuto: boolean;
 };
 
+/** Oprire pe traseul unei curse de carpool (preluare sau lasare). */
+export type OprireCursa = {
+  parinteId: string;
+  prenumeParinte: string;
+  adresa: string;
+  lat: number;
+  lng: number;
+  oraEstimata: string;
+  distantaMetri: number;
+  copilIds: string[];
+};
+
 /** Documentul Firestore `curse/{id}` - o cursa atribuita de grup. */
 export type CursaGrup = {
   id: string;
+  grupId?: string;
   data: string;
   zi: ZiSaptamana;
   directie: DirectieCursa;
@@ -128,6 +147,9 @@ export type CursaGrup = {
   locuriTotale: number;
   locuriOcupate: number;
   copii: CopilCursa[];
+  opriri?: OprireCursa[];
+  distantaTotalaMetri?: number;
+  ocolMinute?: number;
   necesitaInlocuitor: boolean;
 };
 

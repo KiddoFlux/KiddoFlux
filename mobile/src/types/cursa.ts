@@ -1,6 +1,13 @@
-import { collection, onSnapshot, type Unsubscribe } from 'firebase/firestore';
+import {
+  collection,
+  doc,
+  onSnapshot,
+  updateDoc,
+  type Unsubscribe,
+} from 'firebase/firestore';
 
 import type { AvatarTone } from '@/components/ui/Avatar';
+import type { CalendarRide } from '@/features/calendar/types';
 import type { NextRide } from '@/features/home/types';
 import { db } from '@/lib/firebase';
 import type { DirectieCursa } from '@/types/disponibilitate';
@@ -19,8 +26,20 @@ export type CopilCursa = {
   necesitaScaunAuto: boolean;
 };
 
+export type OprireCursa = {
+  parinteId: string;
+  prenumeParinte: string;
+  adresa: string;
+  lat: number;
+  lng: number;
+  oraEstimata: string;
+  distantaMetri: number;
+  copilIds: string[];
+};
+
 export type CursaGrup = {
   id: string;
+  grupId?: string;
   data: string;
   zi: ZiSaptamana;
   directie: DirectieCursa;
@@ -34,6 +53,9 @@ export type CursaGrup = {
   locuriTotale: number;
   locuriOcupate: number;
   copii: CopilCursa[];
+  opriri?: OprireCursa[];
+  distantaTotalaMetri?: number;
+  ocolMinute?: number;
   necesitaInlocuitor: boolean;
 };
 
@@ -174,4 +196,55 @@ export function creeazaFallbackNextRide(profil: ProfilParinte): NextRide {
     children: [child],
     driverName: esteSoferAstazi ? null : soferFallback,
   };
+}
+
+/** Transforma un document `CursaGrup` in modelul `CalendarRide` pentru tab-ul Calendar. */
+export function cursaLaCalendarRide(
+  cursa: CursaGrup,
+  currentUserId: string,
+): CalendarRide {
+  const children: Child[] = cursa.copii.map((copil, idx) => ({
+    id: copil.id,
+    name: copil.prenume,
+    initial: copil.initiala,
+    tone: copilLaAvatarTone(idx),
+  }));
+
+  const esteSofer = cursa.soferId === currentUserId;
+
+  return {
+    id: cursa.id,
+    date: cursa.data,
+    direction: cursa.directie === 'spreScoala' ? 'toSchool' : 'toHome',
+    departureTime: cursa.oraPlecare as TimeString,
+    arrivalTime: cursa.oraSosire as TimeString,
+    driverName: esteSofer ? null : cursa.soferPrenume || cursa.soferNume,
+    seatsTaken: cursa.locuriOcupate,
+    seatsTotal: cursa.locuriTotale,
+    children,
+    needsReplacement: cursa.necesitaInlocuitor,
+  };
+}
+
+/** Marcheaza o cursa din Firestore ca avand nevoie de inlocuitor. */
+export async function raporteazaLipsaSofer(cursaId: string): Promise<void> {
+  await updateDoc(doc(db, COLECTIE_CURSE, cursaId), {
+    necesitaInlocuitor: true,
+  });
+}
+
+/** Preia o cursa din Firestore de catre parintele autentificat. */
+export async function preiaCursa(
+  cursaId: string,
+  profil: ProfilParinte,
+): Promise<void> {
+  await updateDoc(doc(db, COLECTIE_CURSE, cursaId), {
+    soferId: profil.id,
+    soferNume: profil.numeComplet,
+    soferPrenume: profil.prenume,
+    soferTelefon: profil.telefon,
+    soferMasina: `${profil.vehicul.marca} ${profil.vehicul.model} (${profil.vehicul.culoare})`,
+    locuriTotale: Math.max(1, profil.vehicul.numarLocuri - 1),
+    necesitaInlocuitor: false,
+  });
 }
