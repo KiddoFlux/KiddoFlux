@@ -1,3 +1,5 @@
+# Development of the product has been stopped.
+
 # KiddoFlux
 
 Mobile app that organizes the school run for parents. Neighbouring families from the same class or school share trips through a fair carpool rotation: each parent drives 3 to 5 of the 10 weekly slots (5 days × morning and afternoon), drivers in a group are balanced across available slots, and child seats are matched for children under 135 cm.
